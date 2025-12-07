@@ -1,0 +1,22 @@
+https://ibb.co/vvgqY10z
+
+### **1. Load Balancer (HAProxy)**
+
+* **Purpose:** Distributes incoming requests across multiple servers.
+* **Active-Active Cluster:** Both load balancers handle traffic simultaneously, ensuring redundancy.
+* **Why Added:** Prevents single point of failure at the entry point and allows scaling.
+
+### **2. Web Server (Nginx)**
+
+* **Purpose:** Handles HTTP/HTTPS requests, serves static content, and forwards dynamic requests to the application server.
+* **Why Added:** Separates static content delivery from backend processing for efficiency and scalability.
+
+### **3. Application Server**
+
+* **Purpose:** Executes the backend logic of the application (e.g., PHP, Python, Node.js).
+* **Why Added:** Keeps business logic separate from web server, allowing independent scaling and maintenance.
+
+### **4. Database Server (MySQL)**
+
+* **Purpose:** Stores and retrieves persistent data for the application.
+* **Why Added:** Dedicated database server ensures database performance and avoids competition with web/app servers.

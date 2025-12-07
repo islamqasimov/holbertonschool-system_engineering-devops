@@ -1,0 +1,35 @@
+https://ibb.co/Xk6dS3Gd
+
+1. **Server**
+
+   * A physical or virtual machine that provides resources (CPU, RAM, storage) to run services.
+   * In this setup, it hosts web, app, and database services.
+
+2. **Domain Name**
+
+   * `foobar.com` is the human-readable address for your website.
+   * Allows users to access your server without remembering the IP.
+
+3. **DNS Record**
+
+   * `www` is a **CNAME** (or sometimes A) record pointing `www.foobar.com` to the server IP `8.8.8.8`.
+
+4. **Web Server (Nginx)**
+
+   * Handles incoming HTTP/HTTPS requests from users.
+   * Serves static files and passes dynamic requests to the application server.
+
+5. **Application Server**
+
+   * Executes the backend application code (PHP, Python, etc.).
+   * Processes requests and communicates with the database to generate responses.
+
+6. **Database (MySQL)**
+
+   * Stores and retrieves persistent data like users, posts, products, etc.
+   * Application server queries this database to fetch or store information.
+
+7. **Communication**
+
+   * Uses HTTP/HTTPS (TCP/IP) to send data between the user’s browser and server.
+   * Example: User types `www.foobar.com`, browser sends HTTP request → server responds with HTML.

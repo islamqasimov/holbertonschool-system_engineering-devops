@@ -1,0 +1,17 @@
+https://ibb.co/4nDN01Ct
+
+1. **Firewalls**
+
+   * Purpose: Filter traffic, block malicious requests, reduce attack surface.
+   * Each server is protected individually.
+
+2. **HTTPS / SSL Certificate**
+
+   * Encrypts traffic between users and servers.
+   * Prevents eavesdropping, MITM attacks, and protects sensitive data.
+
+3. **Monitoring Clients**
+
+   * Collect metrics and logs (CPU, memory, disk, web requests, errors).
+   * Example: Sumologic, Prometheus + Grafana, Datadog.
+   * Can monitor **QPS (Queries Per Second)** by tracking requests per second in web server logs or metrics.

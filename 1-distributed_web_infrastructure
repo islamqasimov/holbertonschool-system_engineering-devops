@@ -1,0 +1,36 @@
+https://ibb.co/1YKk0gXr
+
+1. **Load Balancer (HAProxy)**
+
+   * **Purpose:** Distributes incoming traffic across multiple servers for better performance and redundancy.
+   * **Distribution Algorithm:**
+
+     * **Round-Robin:** Requests are sent to each server in order.
+     * **Least Connections:** Requests go to the server with the fewest active connections.
+   * **Active-Active vs Active-Passive:**
+
+     * **Active-Active:** Both servers are actively serving traffic (our setup).
+     * **Active-Passive:** Only one server handles traffic; the other is a standby for failover.
+
+2. **Web Servers (Nginx)**
+
+   * Serve static content and forward dynamic requests to the application server.
+   * Provide redundancy: if one web server fails, HAProxy routes traffic to the other.
+
+3. **Application Servers**
+
+   * Execute backend application logic.
+   * Communicate with the database for read/write operations.
+
+4. **Application Files (Codebase)**
+
+   * Each server has a copy of the app to avoid SPOF in code availability.
+
+5. **Database Cluster (MySQL)**
+
+   * **Primary (Master):** Handles write operations.
+   * **Replica (Slave):** Handles read operations, receives updates from Primary via replication.
+   * **Primary-Replica Workflow:**
+
+     * Application writes data → Primary database → Replicated to Replica.
+     * Reads can go to Replica to reduce load on Primary.
